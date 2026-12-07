@@ -1,0 +1,62 @@
+/* Themes: one layout, three skins. Crayon is the default. */
+:root, [data-theme="crayon"] {
+  --bg: #fffaf0; --ink: #2b2622; --muted: #5e5650; --card: #ffffff;
+  --header-bg: #fffaf0; --header-ink: #2b2622; --header-line: 3px solid #2b2622; --nav-bg: transparent;
+  --acc: #ff7a59; --acc-ink: #2b2622; --acc2: #ffe066; --acc2-ink: #2b2622;
+  --border: 3px solid #2b2622; --radius: 20px; --shadow: 4px 4px 0 #2b2622; --btn-shadow: 4px 4px 0 #2b2622;
+  --safe-bg: #b8e986; --safe-ink: #2b2622; --tile-ink: #2b2622; --frog-line: #2b2622;
+  --stage: #fff6dc;
+  --font: 'Nunito', system-ui, sans-serif; --head: 'Gaegu', 'Comic Sans MS', cursive; --h1: 64px;
+  --p0: #ffb3c7; --p1: #ffe066; --p2: #b8e986; --p3: #a7d8ff; --p4: #d6c2ff; --p5: #ffc58f;
+  color-scheme: light;
+}
+[data-theme="playground"] {
+  --bg: #e9f7d8; --ink: #1f2a16; --muted: #4f5e44; --card: #ffffff;
+  --header-bg: #3bb54a; --header-ink: #ffffff; --header-line: 0; --nav-bg: rgba(255,255,255,.2);
+  --acc: #ff4f8b; --acc-ink: #ffffff; --acc2: #ffd23f; --acc2-ink: #3a2c00;
+  --border: 0px solid transparent; --radius: 22px; --shadow: 0 5px 0 #c7dcb0; --btn-shadow: 0 5px 0 #c22d64;
+  --safe-bg: #2e8a3a; --safe-ink: #ffffff; --tile-ink: #ffffff; --frog-line: #8be06b;
+  --stage: #fff8e0;
+  --font: 'Fredoka', system-ui, sans-serif; --head: 'Fredoka', system-ui, sans-serif; --h1: 56px;
+  --p0: #ff4f8b; --p1: #d99a00; --p2: #3bb54a; --p3: #2d9fe8; --p4: #9b5de5; --p5: #ff8a00;
+  color-scheme: light;
+}
+[data-theme="midnight"] {
+  --bg: #141433; --ink: #f3f1ff; --muted: #b4b0e6; --card: #1c1c45;
+  --header-bg: #141433; --header-ink: #f3f1ff; --header-line: 2px solid #2d2d63; --nav-bg: #2a2a5c;
+  --acc: #ff6fb5; --acc-ink: #141433; --acc2: #ffd166; --acc2-ink: #141433;
+  --border: 2px solid #2d2d63; --radius: 22px; --shadow: none; --btn-shadow: none;
+  --safe-bg: #8ef0c1; --safe-ink: #141433; --tile-ink: #141433; --frog-line: #141433;
+  --stage: #23234f;
+  --font: 'Baloo 2', system-ui, sans-serif; --head: 'Baloo 2', system-ui, sans-serif; --h1: 60px;
+  --p0: #ff6fb5; --p1: #ffd166; --p2: #8ef0c1; --p3: #7cc8ff; --p4: #b8a1ff; --p5: #ff9f5a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 17px/1.5 var(--font); overflow-x: clip; transition: background .25s, color .25s; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 4px solid #2d7ff9; outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--head); line-height: 1.05; margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 max(4vw, 16px); }
+.muted { color: var(--muted); }
+.card { background: var(--card); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.btn { min-height: 48px; padding: 0 22px; border-radius: 16px; border: var(--border); background: var(--card); color: var(--ink); box-shadow: var(--shadow); font-weight: 800; font-size: 18px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.btn.go { background: var(--acc); color: var(--acc-ink); box-shadow: var(--btn-shadow); }
+.btn.say { background: var(--p3); color: var(--tile-ink); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile { display: block; text-decoration: none; padding: 14px; }
+.tile .art { height: 96px; border-radius: 14px; border: var(--border); display: flex; align-items: center; justify-content: center; font-family: var(--head); font-size: 38px; font-weight: 700; color: var(--tile-ink); }
+.tile b { display: block; margin-top: 10px; font-size: 19px; }
+.tile small { color: var(--muted); font-size: 14px; }
+.tile.soon { opacity: .6; }
+.chip { display: inline-block; padding: 8px 16px; border-radius: 999px; border: var(--border); font-weight: 800; text-decoration: none; color: var(--tile-ink); }
+.band { padding: 28px 0; }
+canvas { display: block; width: 100%; touch-action: none; border-radius: 18px; }
+@keyframes pop { 0% { transform: scale(.4) } 70% { transform: scale(1.1) } 100% { transform: scale(1) } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
