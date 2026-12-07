@@ -30,7 +30,7 @@ export default function MusicKeys() {
 
   return (
     <>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(8,minmax(0,1fr))', gap: 8, height: 'min(46vh, 320px)' }}>
+      <div className="keys">
         {notes.map((n, i) => (
           <button key={i} onPointerDown={() => play(i)} aria-label={`${n[0]} note`}
             style={{ background: n[2], color: '#fff', border: 'var(--border)', borderRadius: '0 0 18px 18px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 14,

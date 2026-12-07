@@ -27,7 +27,7 @@ export default function ToolShell({ title, hint, speak, children }: { title: str
           <p className="muted" style={{ margin: '0 0 16px' }}>{hint}</p>
           {children}
           <div aria-live="assertive" style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', opacity: msg ? 1 : 0, transition: 'opacity .25s' }}>
-            {msg && <div style={{ background: 'var(--acc2)', color: 'var(--acc2-ink)', border: 'var(--border)', fontFamily: 'var(--head)', fontSize: 'clamp(28px,6vw,52px)', fontWeight: 700, padding: '16px 28px', borderRadius: 28, maxWidth: 'calc(100% - 24px)', textAlign: 'center', lineHeight: 1.05, boxShadow: 'var(--shadow)', animation: 'pop .5s' }}>{msg}</div>}
+            {msg && <div style={{ background: 'var(--acc2)', color: 'var(--acc2-ink)', border: 'var(--border)', fontFamily: 'var(--head)', fontSize: 'clamp(28px,6vw,52px)', fontWeight: 700, padding: '16px 28px', borderRadius: 28, maxWidth: 'min(86vw, 620px)', width: 'max-content', textAlign: 'center', lineHeight: 1.05, boxShadow: 'var(--shadow)', animation: 'pop .5s' }}>{msg}</div>}
           </div>
         </div>
       </section>

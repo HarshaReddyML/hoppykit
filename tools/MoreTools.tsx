@@ -43,7 +43,7 @@ export function Planets() {
           <div aria-hidden="true" style={{ width: 70, height: 140, borderRadius: '0 140px 140px 0', background: 'radial-gradient(circle at 0 50%, #fff3b0, #ffb800 60%, #ff8a00)', marginLeft: -10, flex: 'none' }} />
           {planets.map((p, i) => (
             <button key={p.n} onClick={() => tap(i)} aria-label={p.n} disabled={wrong.includes(p.n)}
-              style={{ background: 'none', border: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, flex: '1 0 auto', color: '#fff', opacity: wrong.includes(p.n) ? 0.3 : 1 }}>
+              style={{ background: 'none', border: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, flex: '1 0 auto', minWidth: 52, minHeight: 52, color: '#fff', opacity: wrong.includes(p.n) ? 0.3 : 1 }}>
               <span style={{ position: 'relative', width: p.r * 2.2, height: p.r * 2.2, display: 'grid', placeItems: 'center' }}>
                 <span style={{ width: p.r * 2, height: p.r * 2, borderRadius: '50%', background: `radial-gradient(circle at 35% 30%, #fff6 0, transparent 45%), ${p.c}`, outline: cur === i && !quiz ? '3px solid #fff' : 'none', outlineOffset: 4 }} />
                 {p.ring && <span style={{ position: 'absolute', width: p.r * 3.2, height: p.r * 0.9, border: '4px solid #f3e2b0', borderRadius: '50%', transform: 'rotate(-18deg)' }} />}

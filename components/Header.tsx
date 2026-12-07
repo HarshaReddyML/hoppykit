@@ -21,7 +21,7 @@ export function ThemePicker() {
   return (
     <div className="row" role="group" aria-label="Theme" style={{ gap: 6 }}>
       {themes.map(t => (
-        <button key={t.id} onClick={() => setTheme(t.id)} aria-pressed={theme === t.id} aria-label={`${t.label} theme`} title={t.label}
+        <button key={t.id} className="swatch" onClick={() => setTheme(t.id)} aria-pressed={theme === t.id} aria-label={`${t.label} theme`} title={t.label}
           style={{ width: 40, height: 40, borderRadius: '50%', background: t.swatch, border: theme === t.id ? '4px solid var(--acc)' : '3px solid var(--ink)', padding: 0 }} />
       ))}
     </div>
@@ -38,7 +38,7 @@ export default function Header() {
           <Frog size={46} />
           <span style={{ fontFamily: 'var(--head)', fontSize: 34, fontWeight: 700 }}>HoppyKit</span>
         </Link>
-        <nav className="row" style={{ marginLeft: 'auto', gap: 8 }}>
+        <nav className="row hnav" style={{ marginLeft: 'auto', gap: 8 }}>
           <Link href="/#subjects" style={{ padding: '8px 14px', borderRadius: 14, background: 'var(--nav-bg)', fontWeight: 800, textDecoration: 'none' }}>Subjects</Link>
           <span aria-live="polite" style={{ padding: '8px 14px', borderRadius: 14, background: 'var(--acc2)', color: 'var(--acc2-ink)', border: 'var(--border)', fontWeight: 800 }}>★ {stars} stars</span>
           <Link href="/grown-ups" style={{ padding: '8px 14px', borderRadius: 14, background: 'var(--nav-bg)', fontWeight: 800, textDecoration: 'none' }}>Grown-ups</Link>
