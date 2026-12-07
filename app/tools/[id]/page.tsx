@@ -17,8 +17,12 @@ export default async function ToolPage({ params }: { params: Promise<{ id: strin
   const s = subjectById(t.subject)!;
   return (
     <>
-      <nav className="wrap" style={{ paddingTop: 18 }} aria-label="Breadcrumb">
-        <Link href="/">Home</Link> › <Link href={`/subjects/${s.id}`}>{s.name}</Link> › <span className="muted">{t.name}</span>
+      <nav className="wrap crumbs" aria-label="Breadcrumb">
+        <Link href="/">Home</Link>
+        <span aria-hidden="true">›</span>
+        <Link href={`/subjects/${s.id}`} style={{ background: `var(--p${s.tone})`, color: 'var(--tile-ink)' }}>{s.name}</Link>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">{t.name}</span>
       </nav>
       <ToolView id={t.id} />
     </>
