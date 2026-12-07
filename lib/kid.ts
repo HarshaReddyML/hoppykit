@@ -60,3 +60,32 @@ export function fitCanvas(cv: HTMLCanvasElement) {
 export function cssVar(name: string) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
+
+/** Simple synthesised drum sounds for the drum pad. */
+export function drum(kind: 'kick' | 'snare' | 'hat' | 'clap' | 'tom' | 'cow' | 'shaker' | 'boom') {
+  try {
+    ac = ac || new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    const t = ac.currentTime, g = ac.createGain(); g.connect(ac.destination);
+    const noise = (dur: number, hp: number, vol: number) => {
+      const b = ac!.createBuffer(1, Math.floor(ac!.sampleRate * dur), ac!.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const src = ac!.createBufferSource(); src.buffer = b; const f = ac!.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp;
+      const ng = ac!.createGain(); ng.gain.setValueAtTime(vol, t); ng.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      src.connect(f).connect(ng).connect(ac!.destination); src.start(t);
+    };
+    const osc = (f0: number, f1: number, dur: number, vol: number, type: OscillatorType = 'sine') => {
+      const o = ac!.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      const og = ac!.createGain(); og.gain.setValueAtTime(vol, t); og.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(og).connect(ac!.destination); o.start(t); o.stop(t + dur + 0.05);
+    };
+    if (kind === 'kick') osc(150, 40, 0.4, 0.9);
+    if (kind === 'boom') osc(90, 30, 0.8, 0.9);
+    if (kind === 'tom') osc(220, 90, 0.35, 0.7);
+    if (kind === 'snare') { noise(0.2, 1200, 0.5); osc(200, 120, 0.12, 0.3, 'triangle'); }
+    if (kind === 'hat') noise(0.06, 7000, 0.35);
+    if (kind === 'shaker') noise(0.15, 5000, 0.2);
+    if (kind === 'clap') { noise(0.03, 1500, 0.6); setTimeout(() => noise(0.12, 1500, 0.5), 25); }
+    if (kind === 'cow') { osc(560, 540, 0.3, 0.25, 'square'); osc(845, 820, 0.3, 0.2, 'square'); }
+    g.disconnect();
+  } catch { /* no audio */ }
+}

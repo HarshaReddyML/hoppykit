@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { say, shuffle } from '@/lib/kid';
 import { useWin } from '@/components/ToolShell';
 
@@ -12,7 +12,8 @@ const lists: Record<string, string[]> = {
 export default function SightWords() {
   const [list, setList] = useState('Starter');
   const [mode, setMode] = useState<'cards' | 'quiz'>('cards');
-  const [deck, setDeck] = useState(() => shuffle(lists.Starter));
+  const [deck, setDeck] = useState(lists.Starter);
+  useEffect(() => { setDeck(shuffle(lists.Starter)); }, []);
   const [i, setI] = useState(0);
   const [known, setKnown] = useState(0);
   const [q, setQ] = useState<{ word: string; opts: string[] } | null>(null);
