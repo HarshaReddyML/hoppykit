@@ -23,7 +23,7 @@ export default function GrownUps() {
       </div>
       <div className="card" style={{ padding: 22 }}>
         <h2 style={{ fontSize: 30 }}>Coins and clocks</h2>
-        <p style={{ margin: '6px 0 0' }}>The coin counter (coming soon) picks your currency from the device region. Supported: {currencies.map(c => `${c.name} (${c.symbol})`).join(', ')}.</p>
+        <p style={{ margin: '6px 0 0' }}>The coin counter picks your currency from the device region. You can change it inside the game. Supported: {currencies.map(c => `${c.name} (${c.symbol})`).join(', ')}.</p>
       </div>
       <div className="card" style={{ padding: 22, background: 'var(--acc2)', color: 'var(--acc2-ink)' }}>
         <h2 style={{ fontSize: 30 }}>Help keep HoppyKit free</h2>
